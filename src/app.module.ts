@@ -1,10 +1,9 @@
 import { Module } from "@nestjs/common"
-import { CategoriesModule } from "@/categories/categories.module"
+import { CategoriesModule } from "@/presentation/categories/categories.module"
 import { CommentsModule } from "@/presentation/comments/comments.module"
 import { LikesModule } from "@/presentation/likes/likes.module"
-import { ModerationModule } from "@/moderation/moderation.module"
-import { PostsModule } from "@/posts/posts.module"
-import { PrismaModule } from "@/shared/prisma.module"
+import { PostsModule } from "@/presentation/posts/posts.module"
+import { PrismaModule } from "@/infrastructure/persistence/prisma/prisma.module"
 
 @Module({
     imports: [
@@ -13,7 +12,6 @@ import { PrismaModule } from "@/shared/prisma.module"
         PostsModule,
         CommentsModule,
         LikesModule,
-        ModerationModule,
     ],
 })
 export class AppModule {}
