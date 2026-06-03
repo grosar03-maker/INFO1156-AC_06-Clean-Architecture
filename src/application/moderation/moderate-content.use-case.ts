@@ -9,24 +9,16 @@ const buildFuzzyRegex = (word: string) => {
 
 @Injectable()
 export class ModerateContentUseCase {
-    constructor(
-        private readonly wordRepo: IProhibitedWordRepository,
-    ) {}
+    constructor(private readonly wordRepo: IProhibitedWordRepository) {}
 
     async execute(text: string): Promise<ModerationResult> {
         const words = await this.wordRepo.findAll()
-
         for (const pw of words) {
             const regex = buildFuzzyRegex(pw.word)
             if (regex.test(text)) {
-                return new ModerationResult(
-                    false,
-                    `Contiene palabra prohibida: "${pw.word}"`,
-                    pw.category,
-                )
+                return new ModerationResult(false, `Contiene palabra prohibida: "${pw.word}"`, pw.category)
             }
         }
-
         return new ModerationResult(true)
     }
 }

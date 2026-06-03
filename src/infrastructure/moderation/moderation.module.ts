@@ -5,10 +5,7 @@ import { PrismaProhibitedWordRepository } from "@/infrastructure/persistence/pri
 @Module({
     providers: [
         ModerateContentUseCase,
-        {
-            provide: "IProhibitedWordRepository",
-            useClass: PrismaProhibitedWordRepository,
-        },
+        { provide: "IProhibitedWordRepository", useClass: PrismaProhibitedWordRepository },
     ],
     exports: [ModerateContentUseCase],
 })

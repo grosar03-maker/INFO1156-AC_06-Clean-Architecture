@@ -8,7 +8,6 @@ const DATABASE_URL = "file:./sqlite.db"
 export class PrismaService extends PrismaClient implements OnModuleInit {
     constructor() {
         const adapter = new PrismaLibSql({ url: DATABASE_URL })
-
         super({ adapter })
     }
 
